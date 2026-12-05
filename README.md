@@ -7,7 +7,7 @@
 
 A lightweight Windows overlay that detects your map and brings Hens callouts into view.
 
-[Download for Windows](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest) ? [Getting started](#getting-started) ? [Source & credits](#source-and-credits)
+[Download for Windows](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest) - [Getting started](#getting-started) - [Source & credits](#source-and-credits)
 
 </div>
 
@@ -15,11 +15,11 @@ A lightweight Windows overlay that detects your map and brings Hens callouts int
 
 ## Built for the match
 
-- **Automatic map detection** ? reads the map name on screen and opens the matching callout.
-- **Hens callouts** ? checks for updated map images when the app starts; previously downloaded maps remain available offline.
-- **Your screen, your setup** ? move and resize the overlay, adjust opacity, and set your own hotkeys.
-- **Visual detection setup** ? draw scan regions over a game capture or a screenshot.
-- **Quiet background use** ? runs in the system tray, with optional Windows startup and update notifications.
+- **Automatic map detection** - reads the map name on screen and opens the matching callout.
+- **Hens callouts** - checks for updated map images when the app starts; previously downloaded maps remain available offline.
+- **Your screen, your setup** - move and resize the overlay, adjust opacity, and set your own hotkeys.
+- **Visual detection setup** - draw scan regions over a game capture or a screenshot.
+- **Quiet background use** - runs in the system tray, with optional Windows startup and update notifications.
 
 <img src="in-game.png" alt="Map overlay shown in Dead by Daylight" width="100%">
 
@@ -27,8 +27,8 @@ A lightweight Windows overlay that detects your map and brings Hens callouts int
 
 1. Download **DBD.Map.By.Plug56.exe** from the [latest release](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest).
 2. Open the app and allow the initial map sync to finish. Start Dead by Daylight.
-3. Under **Settings ? Detect**, capture the game or load a screenshot and place the scan boxes over the map name.
-4. Under **Settings ? Overlay**, position the map and adjust its size and opacity.
+3. Under **Settings - Detect**, capture the game or load a screenshot and place the scan boxes over the map name.
+4. Under **Settings - Overlay**, position the map and adjust its size and opacity.
 
 Default shortcuts: **Ctrl + O** scans; **Ctrl + X** closes the map and resumes detection. You can change both in Settings.
 
