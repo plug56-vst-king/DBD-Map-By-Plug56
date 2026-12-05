@@ -54,7 +54,8 @@ These preview screenshots use local screenshot input. In Settings > Detect, drag
 
 ## Source code
 
-The complete modified app source is attached to each release as **DBD-Map-By-Plug56-vVERSION-source.zip**. Use that named archive; GitHub's automatic source archives contain this repository's landing-page files. Build instructions are included in the app source archive.
+
+The current application source is in [`App/`](App/). Released source snapshots are also attached to each release as **DBD-Map-By-Plug56-vVERSION-source.zip**. This repository may include changes made after the latest release. To build, run `npm install` and `npm run tauri build` from `App/`.
 
 ## Credits & license
 
