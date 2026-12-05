@@ -1,66 +1,56 @@
 <div align="center">
+  <img src="App/plug56-logo-transparent.png" width="270" alt="DBD Map By Plug56 logo">
 
-# DBD MAP
-### BY PLUG56
+# DBD Map By Plug56
 
-**Dead by Daylight map callouts, right on your screen.**
+**Your Dead by Daylight callouts, right where you need them.**
 
-[Download for Windows](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest) · [Source downloads](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest)
+A lightweight Windows overlay that detects your map and brings Hens callouts into view.
+
+[Download for Windows](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest) ? [Getting started](#getting-started) ? [Source & credits](#source-and-credits)
 
 </div>
 
-![In-game map overlay](in-game.png)
+---
 
-## Keep your callouts in view
+## Built for the match
 
-A standalone Windows overlay that recognizes the map name on screen and displays the matching callout image.
+- **Automatic map detection** ? reads the map name on screen and opens the matching callout.
+- **Hens callouts** ? checks for updated map images when the app starts; previously downloaded maps remain available offline.
+- **Your screen, your setup** ? move and resize the overlay, adjust opacity, and set your own hotkeys.
+- **Visual detection setup** ? draw scan regions over a game capture or a screenshot.
+- **Quiet background use** ? runs in the system tray, with optional Windows startup and update notifications.
 
-- **Automatic map detection** — pauses after a match; Close & Detect clears the map and resumes scanning.
-- **Direct Hens image updates** — checks [Hens callouts](https://hens333.com/callouts/) on launch and every 30 minutes, downloading new or changed Classic images.
-- **Offline map cache** — keeps the last complete pack if an update fails. First use requires internet.
-- **Drag to position** — move the map in the visual preview and adjust its size and opacity.
-- **Custom hotkeys** — configure Scan and Close & Detect, with shortcut hints above the map.
-- **Visual scan-region editor** — capture a game snapshot or load a screenshot, then draw, move and resize the areas read by OCR.
-- **App-update notifications** — quiet background checks, a manual Check now action and per-version dismissal. Installation stays your choice.
-- **System tray** — minimize or close the main window to hide it; use the tray icon to restore it or Exit to quit.
-- **Optional Windows startup** — enable it in Settings.
+<img src="in-game.png" alt="Map overlay shown in Dead by Daylight" width="100%">
 
-## Quick start
+## Getting started
 
-1. Open the [latest release](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest).
-2. Download **DBD.Map.By.Plug56.exe** and open it.
-3. Let the app sync its map images, then launch Dead by Daylight.
-4. Open **Settings > Detect**. Capture the game or load a screenshot, then place the scan boxes over the on-screen map name.
-5. Open **Settings > Overlay** to drag the map to your preferred position. Set your hotkeys in the left-hand panel.
+1. Download **DBD.Map.By.Plug56.exe** from the [latest release](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest).
+2. Open the app and allow the initial map sync to finish. Start Dead by Daylight.
+3. Under **Settings ? Detect**, capture the game or load a screenshot and place the scan boxes over the map name.
+4. Under **Settings ? Overlay**, position the map and adjust its size and opacity.
 
-Default shortcuts: **Ctrl+O** to scan, **Ctrl+X** to close the map and resume auto detection. Saved settings are preserved when updating.
+Default shortcuts: **Ctrl + O** scans; **Ctrl + X** closes the map and resumes detection. You can change both in Settings.
 
-To update the app, choose **Exit** from its tray menu and replace the executable in the same folder. This keeps a configured Windows startup path intact.
+### Updating
 
-### Visual setup
+Choose **Exit** from the tray, then replace the executable in its existing folder. Your saved settings stay in place.
 
-![Visual scan-region editor](region-editor.png)
+## A closer look
 
-### Overlay and app settings
-
-![Overlay, hotkeys and update settings](settings-overview.png)
-
-These preview screenshots use local screenshot input. In Settings > Detect, drag a box to move it, pull a corner to resize it, or draw on the background to replace the selected region. Exact coordinates remain under Fine-tune; OCR thresholds and scan intervals are under Advanced detection.
+| Overlay and hotkeys | Visual detection setup |
+| :---: | :---: |
+| ![Overlay and hotkey settings](settings-overview.png) | ![Detection region editor](region-editor.png) |
 
 ## Requirements
 
-- Windows x64 with Microsoft Edge WebView2 Runtime.
-- Internet access for the initial map sync and subsequent image updates.
+- Windows 64-bit and Microsoft Edge WebView2 Runtime.
+- Internet for the first map sync and later map updates.
 
-## Source code
+## Source and credits
 
+The application source is in [`App/`](App/). To build, run `npm install` followed by `npm run tauri build` from that folder. Release snapshots are available from the [releases page](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases).
 
-The current application source is in [`App/`](App/). Released source snapshots are also attached to each release as **DBD-Map-By-Plug56-vVERSION-source.zip**. This repository may include changes made after the latest release. To build, run `npm install` and `npm run tauri build` from `App/`.
+Based on [DBD Toolbox](https://github.com/ExeQOrg/dbd-toolbox), licensed under [GPL-3.0](LICENSE). Callout artwork by Lethia and diesermerlin, provided via [Hens](https://hens333.com/callouts/); artwork credits are separate from the software licence.
 
-## Credits & license
-
-Based on [DBD Toolbox by ExeQOrg](https://github.com/ExeQOrg/dbd-toolbox). Application source is distributed under **GPL-3.0**.
-
-Map artwork by **Lethia and diesermerlin**, provided through [Hens callouts](https://hens333.com/callouts/). Artwork credits are separate from the application code license.
-
-Independent fan project. Not affiliated with Hens or Behaviour Interactive.
+Independent fan project. Not affiliated with Behaviour Interactive or Hens.
