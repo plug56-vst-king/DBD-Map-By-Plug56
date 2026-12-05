@@ -20,6 +20,8 @@ A standalone Windows overlay that recognizes the map name on screen and displays
 - **Offline map cache** — keeps the last complete pack if an update fails. First use requires internet.
 - **Drag to position** — move the map in the visual preview and adjust its size and opacity.
 - **Custom hotkeys** — configure Scan and Close & Detect, with shortcut hints above the map.
+- **Visual scan-region editor** — capture a game snapshot or load a screenshot, then draw, move and resize the areas read by OCR.
+- **App-update notifications** — quiet background checks, a manual Check now action and per-version dismissal. Installation stays your choice.
 - **System tray** — minimize or close the main window to hide it; use the tray icon to restore it or Exit to quit.
 - **Optional Windows startup** — enable it in Settings.
 
@@ -28,18 +30,22 @@ A standalone Windows overlay that recognizes the map name on screen and displays
 1. Open the [latest release](https://github.com/plug56-vst-king/DBD-Map-By-Plug56/releases/latest).
 2. Download **DBD.Map.By.Plug56.exe** and open it.
 3. Let the app sync its map images, then launch Dead by Daylight.
-4. Check the capture window and scan regions in Settings. They should cover the on-screen map name.
-5. Drag the overlay preview to your preferred position and set your hotkeys.
+4. Open **Settings > Detect**. Capture the game or load a screenshot, then place the scan boxes over the on-screen map name.
+5. Open **Settings > Overlay** to drag the map to your preferred position. Set your hotkeys in the left-hand panel.
 
 Default shortcuts: **Ctrl+O** to scan, **Ctrl+X** to close the map and resume auto detection. Saved settings are preserved when updating.
 
-To update the app, choose **Exit** from its tray menu before opening the new executable.
+To update the app, choose **Exit** from its tray menu and replace the executable in the same folder. This keeps a configured Windows startup path intact.
 
-### Detection settings
+### Visual setup
 
-![Example scan region settings](detection-settings.png)
+![Visual scan-region editor](region-editor.png)
 
-The screenshot is an example. Adjust scan regions to your resolution and map-name position.
+### Overlay and app settings
+
+![Overlay, hotkeys and update settings](settings-overview.png)
+
+These preview screenshots use local screenshot input. In Settings > Detect, drag a box to move it, pull a corner to resize it, or draw on the background to replace the selected region. Exact coordinates remain under Fine-tune; OCR thresholds and scan intervals are under Advanced detection.
 
 ## Requirements
 
