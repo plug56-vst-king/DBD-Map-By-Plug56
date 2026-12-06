@@ -4,7 +4,7 @@ import { useLanguage } from '../lib/Language';
 import { formatAccelerator } from '../lib/Shortcut';
 import { fieldClass, primaryButtonClass } from '../lib/Styles';
 
-const KEY = 'usage-guide-v5';
+const KEY = 'usage-guide-v6';
 function firstTime() {
   try { return localStorage.getItem(KEY) !== 'done'; } catch { return true; }
 }
@@ -39,11 +39,15 @@ export default function WelcomeGuide() {
         <span aria-hidden className="text-lg leading-none">🌐</span>
         <p><strong className="text-ink">{t('English game text only:')}</strong> {t('Map names are read in English. If the game is set to Thai, the app will not detect the map — change the in-game text language to English.')}</p>
       </div>
-      <ol className="list-decimal space-y-3 pl-5 text-sm leading-relaxed">
+      <h2 className="mt-5 text-sm font-semibold uppercase tracking-wide text-ink/75">{t('How to use')}</h2>
+      <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
         <li>{t('Open the game and app, then wait for automatic map detection.')}</li>
-        <li>{t('If no map appears, hold Tab for a few seconds so the app can read the map name.')}</li>
-        <li>{t('Still not detected? Open Settings → Detect and adjust the scan regions.')}</li>
         <li>{t('After the match, close the map and wait for the next match:')} <strong>{formatAccelerator(settings.closeShortcut)}</strong></li>
+      </ol>
+      <h2 className="mt-5 text-sm font-semibold uppercase tracking-wide text-ink/75">{t('If the map does not appear')}</h2>
+      <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
+        <li>{t('Hold Tab for a few seconds so the app can read the map name.')}</li>
+        <li>{t('Still not detected? Open Settings → Detect and adjust the scan regions.')}</li>
       </ol>
       <p className="mt-5 text-xs text-ink/70">{t('You can reopen this guide from How to use in the left menu.')}</p>
       <button ref={done} type="button" onClick={finish} className={`mt-5 w-full ${primaryButtonClass}`}>{t('Got it')}</button>

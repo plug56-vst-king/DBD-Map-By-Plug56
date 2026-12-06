@@ -1,6 +1,6 @@
 [package]
 name = "dbd-toolbox"
-version = "1.4.2"
+version = "1.4.3"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2021"
@@ -37,4 +37,5 @@ winreg = "0.55"
 
 [target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
 tauri-plugin-single-instance = "2"
+
 
