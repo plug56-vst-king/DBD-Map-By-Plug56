@@ -83,6 +83,28 @@ function containsWholeWord(haystack: string, needle: string): boolean {
   return new RegExp(`\\b${needle}\\b`).test(haystack);
 }
 
+function tokens(s: string): string[] {
+  return s.split(" ").filter(Boolean);
+}
+
+// OCR keeps extra words around the name (family line, HUD text) and its
+// letter errors make a whole-text comparison too weak. Sliding a window the
+// size of the candidate name over the recognized words finds the name even
+// when it is surrounded by junk, and tolerates a few wrong letters inside it.
+function bestWindowSimilarity(ocrTokens: string[], candidate: string): number {
+  const candidateTokens = tokens(candidate);
+  const size = candidateTokens.length;
+  if (!size || size > ocrTokens.length) return 0;
+  let best = 0;
+  for (let start = 0; start + size <= ocrTokens.length; start++) {
+    best = Math.max(best, similarity(ocrTokens.slice(start, start + size).join(" "), candidate));
+    if (best === 1) break;
+  }
+  // A partial window hit should not count on its own; map names are short and
+  // a loose score could match unrelated scenery text.
+  return best >= 0.7 ? best : 0;
+}
+
 export function findBestMapMatch<T extends { name: string; family?: string }>(
   ocrText: string,
   candidates: T[],
@@ -90,6 +112,7 @@ export function findBestMapMatch<T extends { name: string; family?: string }>(
 ): (T & { score: number }) | null {
   const normalizedOcr = normalize(ocrText);
   if (!normalizedOcr) return null;
+  const ocrTokens = tokens(normalizedOcr);
 
   let best: (T & { score: number }) | null = null;
   let bestSpecificity = 0;
@@ -119,7 +142,8 @@ export function findBestMapMatch<T extends { name: string; family?: string }>(
       // so a substring hit is treated as a perfect match alongside whole-string
       // similarity, which instead tolerates OCR noise inside the name itself.
       const substringScore = containsWholeWord(normalizedOcr, normalizedName) ? 1 : 0;
-      score = Math.max(score, similarity(normalizedOcr, normalizedName), substringScore);
+      const windowScore = bestWindowSimilarity(ocrTokens, normalizedName);
+      score = Math.max(score, similarity(normalizedOcr, normalizedName), substringScore, windowScore);
       if (substringScore === 1) specificity = Math.max(specificity, normalizedName.length);
     }
 

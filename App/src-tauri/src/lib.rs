@@ -3,7 +3,6 @@ mod hens;
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
 use serde::Serialize;
 use std::fs;
-use std::time::Duration;
 use tauri::{Emitter, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutState};
 use xcap::Window;
@@ -475,6 +474,20 @@ mod capture_tests {
     use super::*;
 
     #[test]
+    fn ocr_crop_upscales_small_regions_and_keeps_only_bright_text() {
+        let mut image = image::RgbaImage::from_pixel(100, 40, image::Rgba([20, 20, 20, 255]));
+        for x in 10..30 {
+            for y in 10..20 {
+                image.put_pixel(x, y, image::Rgba([240, 240, 240, 255]));
+            }
+        }
+        let gray = prepare_ocr_crop(image, 120);
+        assert_eq!((gray.width(), gray.height()), (300, 120));
+        assert_eq!(gray.get_pixel(45, 45)[0], 255);
+        assert_eq!(gray.get_pixel(3, 3)[0], 0);
+    }
+
+    #[test]
     fn window_preview_is_bounded_without_changing_coordinate_dimensions() {
         let preview = encode_window_preview(image::RgbaImage::new(3200,1800)).unwrap();
         assert_eq!((preview.width,preview.height),(3200,1800));
@@ -549,6 +562,52 @@ fn open_app_release(app: tauri::AppHandle) -> Result<(), String> {
     app.opener().open_url(updates::RELEASE_PAGE, None::<&str>).map_err(|e|e.to_string())
 }
 
+// The map name is the brightest content in the crop, so Otsu separates it from
+// grass, props and the dark name bar without a fixed cutoff. Upscaling first
+// gives Tesseract larger letter shapes and smooths single-pixel scenery
+// speckle that would otherwise survive the black/white threshold.
+fn otsu_threshold(gray: &image::GrayImage) -> u8 {
+    let mut histogram = [0u64; 256];
+    for pixel in gray.pixels() {
+        histogram[pixel[0] as usize] += 1;
+    }
+    let total: u64 = gray.width() as u64 * gray.height() as u64;
+    if total == 0 { return 0; }
+    let sum: u64 = histogram.iter().enumerate().map(|(level, count)| level as u64 * count).sum();
+    let (mut background_weight, mut background_sum, mut best_threshold, mut best_variance) = (0u64, 0u64, 0u8, 0f64);
+    for level in 0..256 {
+        background_weight += histogram[level];
+        if background_weight == 0 { continue; }
+        let foreground_weight = total - background_weight;
+        if foreground_weight == 0 { break; }
+        background_sum += level as u64 * histogram[level];
+        let background_mean = background_sum as f64 / background_weight as f64;
+        let foreground_mean = (sum - background_sum) as f64 / foreground_weight as f64;
+        let variance = background_weight as f64 * foreground_weight as f64
+            * (background_mean - foreground_mean) * (background_mean - foreground_mean);
+        if variance > best_variance {
+            best_variance = variance;
+            best_threshold = level as u8;
+        }
+    }
+    best_threshold
+}
+
+fn prepare_ocr_crop(cropped: image::RgbaImage, brightness_threshold: u8) -> image::GrayImage {
+    let scale = if cropped.width() < 700 { 3 } else if cropped.width() < 1400 { 2 } else { 1 };
+    let scaled = if scale > 1 {
+        image::imageops::resize(&cropped, cropped.width() * scale, cropped.height() * scale, image::imageops::FilterType::CatmullRom)
+    } else {
+        cropped
+    };
+    let mut gray = image::DynamicImage::ImageRgba8(scaled).to_luma8();
+    let cutoff = brightness_threshold.max(otsu_threshold(&gray));
+    for pixel in gray.pixels_mut() {
+        pixel[0] = if pixel[0] >= cutoff { 255 } else { 0 };
+    }
+    gray
+}
+
 #[tauri::command]
 async fn capture_screen_region(
     regions: Vec<RegionInput>,
@@ -578,13 +637,9 @@ async fn capture_screen_region(
             if region.grayscale {
                 // Map names render as solid light text over a translucent bar, but
                 // the game background behind/around it is busy and confuses the OCR
-                // engine into "reading" nonsense. Crushing the crop to grayscale
-                // then to pure black/white isolates the bright text and drops most
-                // of that noise.
-                let mut gray = image::DynamicImage::ImageRgba8(cropped).to_luma8();
-                for pixel in gray.pixels_mut() {
-                    pixel[0] = if pixel[0] >= brightness_threshold { 255 } else { 0 };
-                }
+                // engine into "reading" nonsense. Upscaling, grayscale and an Otsu
+                // threshold isolate the bright text and drop most of that noise.
+                let gray = prepare_ocr_crop(cropped, brightness_threshold);
                 image::DynamicImage::ImageLuma8(gray)
                     .write_to(&mut std::io::Cursor::new(&mut buf), image::ImageFormat::Png)
                     .map_err(|e| e.to_string())?;

@@ -23,12 +23,12 @@ test('a scan cannot overlap and invalidated results cannot confirm a map', () =>
   assert.notEqual(session.begin(), null);
 });
 
-test('fuzzy automatic matches require consecutive agreement; exact and manual matches do not', () => {
+test('fuzzy automatic matches require agreement across readable scans; exact and manual matches do not', () => {
   const session = new ScanSession();
   const ticket = session.begin()!;
   assert.equal(session.consider(ticket, { key: 'A', score: 0.8 }, true), false);
   assert.equal(session.consider(ticket, null, true), false);
-  assert.equal(session.consider(ticket, { key: 'A', score: 0.8 }, true), false);
+  assert.equal(session.consider(ticket, { key: 'A', score: 0.8 }, true), true);
   assert.equal(session.consider(ticket, { key: 'B', score: 0.8 }, true), false);
   assert.equal(session.consider(ticket, { key: 'B', score: 0.8 }, true), true);
   assert.equal(session.consider(ticket, { key: 'C', score: 1 }, true), true);

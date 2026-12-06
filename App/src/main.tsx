@@ -9,12 +9,13 @@ import GalleryPage from "./pages/GalleryPage";
 import MapDetectionPage from "./pages/MapDetectionPage";
 import GlobalSettingsPage from "./pages/GlobalSettingsPage";
 import { DetectionProvider } from "./lib/DetectionContext";
+import { LanguageProvider } from "./lib/Language";
 
 import "./App.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
-    <HashRouter>
+    <LanguageProvider><HashRouter>
       <Routes>
         <Route path="/overlay" element={<Overlay />} />
         <Route path="/overlay-popout" element={<Overlay chromaKey />} />
@@ -33,6 +34,6 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
           <Route path="/settings" element={<GlobalSettingsPage />} />
         </Route>
       </Routes>
-    </HashRouter>
+    </HashRouter></LanguageProvider>
   </React.StrictMode>,
 );

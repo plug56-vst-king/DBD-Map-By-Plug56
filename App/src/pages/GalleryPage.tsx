@@ -1,3 +1,4 @@
+import { useLanguage } from "../lib/Language";
 import { useState } from "react";
 import { invoke, convertFileSrc } from "@tauri-apps/api/core";
 
@@ -16,6 +17,7 @@ import PageHeading from "../components/PageHeading";
 import Switch from "../components/Switch";
 
 export default function GalleryPage() {
+  const { t } = useLanguage();
   const { settings: detectionSettings, updateSettings: updateDetectionSettings, clearMap, images,
     selectMap, overlayVisible, toggleOverlayVisible, refreshGalleryImages, lastMatch, status, candidate, error } = useDetection();
   const [search, setSearch] = useState("");
@@ -48,7 +50,7 @@ export default function GalleryPage() {
         <input
           className={`w-full ${fieldClass}`}
           type="text"
-          placeholder="Search images..."
+          placeholder={t("Search images...")}
           value={search}
           onChange={(e) => setSearch(e.currentTarget.value)}
         />
@@ -57,7 +59,7 @@ export default function GalleryPage() {
           onChange={(e) => setCreatorFilter(e.currentTarget.value)}
           className={`shrink-0 ${fieldClass}`}
         >
-          <option value="">All creators</option>
+          <option value="">{t("All creators")}</option>
           {creators.map((creator) => (
             <option key={creator} value={creator}>
               {creator}
@@ -65,25 +67,22 @@ export default function GalleryPage() {
           ))}
         </select>
         <button onClick={refreshGalleryImages} className={`shrink-0 ${secondaryButtonClass}`}>
-          Refresh
-        </button>
+          {t("Refresh") + " "}</button>
       </div>
 
       <div className="mb-6 flex w-full max-w-[480px] gap-2">
         <button onClick={toggleOverlayVisible} disabled={!lastMatch} className={`flex-1 ${primaryButtonClass} disabled:opacity-50`}>
-          {overlayVisible ? "Hide Overlay" : "Show Overlay"}
+          {overlayVisible ? t("Hide Overlay") : t("Show Overlay")}
         </button>
         <button onClick={clearMap} className={`flex-1 ${secondaryButtonClass}`}>
-          Close & Detect
-        </button>
+          {t("Close & Detect") + " "}</button>
         <button onClick={openPopout} className={`flex-1 ${outlineButtonClass}`}>
-          Popout OBS
-        </button>
+          {t("Popout OBS") + " "}</button>
       </div>
 
       <p className="mb-4 text-sm text-ink/70">
-        {status === "confirming" ? `Confirming ${candidate}…` : status === "scanning" ? "Reading map name…" :
-          status === "syncing" ? "Waiting for map updates…" : detectionSettings.autoDetectEnabled ? "Auto detect: waiting for map name" : lastMatch ? `Current map: ${lastMatch}` : "Auto detect is off"}
+        {status === "confirming" ? `${t('Confirming')} ${candidate}…` : status === "scanning" ? t("Reading map name…") :
+          status === "syncing" ? t("Waiting for map updates…") : detectionSettings.autoDetectEnabled ? t("Auto detect: waiting for map name") : lastMatch ? `${t('Current map:')} ${lastMatch}` : t("Auto detect is off")}
       </p>
       {popoutError && <p className="mb-4 text-xs text-blood">{popoutError}</p>}
       {error && <p role="alert" className="mb-4 text-xs text-blood">{error}</p>}
@@ -92,7 +91,7 @@ export default function GalleryPage() {
         <Switch
           checked={detectionSettings.autoDetectEnabled}
           onChange={(checked) => updateDetectionSettings({ autoDetectEnabled: checked })}
-          label="Auto Detect"
+          label={t("Auto Detect")}
         />
       </div>
 
@@ -116,8 +115,8 @@ export default function GalleryPage() {
         {filtered.length === 0 && (
           <p className="col-span-full mt-4 text-ink/65">
             {images.length === 0
-              ? "No maps saved yet. Connect to the internet and reopen the app to sync Hens callouts."
-              : `No images match "${search}"`}
+              ? t("No maps saved yet. Connect to the internet and reopen the app to sync Hens callouts.")
+              : `${t('No images match')} "${search}"`}
           </p>
         )}
       </div>

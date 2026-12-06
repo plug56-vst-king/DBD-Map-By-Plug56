@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import { AppUpdateProvider } from "../lib/AppUpdateContext";
 import { AppUpdateBanner } from "../components/AppUpdateNotice";
+import WelcomeGuide from "../components/WelcomeGuide";
 
 const grainStyle = {
   backgroundImage:
@@ -11,6 +12,7 @@ const grainStyle = {
 export default function MainLayout() {
   return (
     <AppUpdateProvider><div className="relative flex h-screen w-screen bg-fog text-ink">
+      <WelcomeGuide />
       <div className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" style={grainStyle} />
       <Sidebar />
       <div className="relative flex-1 overflow-auto">

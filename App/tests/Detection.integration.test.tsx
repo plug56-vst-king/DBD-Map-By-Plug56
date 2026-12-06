@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DetectionProvider, useDetection } from '../src/lib/DetectionContext';
+import { LanguageProvider } from '../src/lib/Language';
 import Overlay from '../src/Overlay';
 import MapsSyncGate from '../src/layout/MapsSyncGate';
 
@@ -232,6 +233,22 @@ it('a newly opened overlay reads current state and rejects an older initial resp
   await act(async () => { finish({ imageUrl: 'a.webp', mapName: mapA.name, visible: true, revision: 1 }); });
   expect(screen.getByAltText(mapB.name)).toBeTruthy();
   expect(screen.queryByAltText(mapA.name)).toBeNull();
+});
+
+it('the overlay tip shows the configured close and detect shortcuts in English and Thai', () => {
+  localStorage.setItem('map-detection-settings', JSON.stringify({ closeShortcut: 'Alt+X', scanShortcut: 'Alt+O' }));
+  const english = render(<Overlay />);
+  act(() => send('overlay-state', { imageUrl: 'b.webp', mapName: mapB.name, visible: true, revision: 1 }));
+  expect(screen.getByText(/Close map → wait for next match:/)).toBeTruthy();
+  expect(screen.getByText(/Alt \+ X/)).toBeTruthy();
+  expect(screen.getByText(/Detect: Alt \+ O/)).toBeTruthy();
+  english.unmount();
+  localStorage.setItem('interface-language', 'th');
+  render(<LanguageProvider><Overlay /></LanguageProvider>);
+  act(() => send('overlay-state', { imageUrl: 'b.webp', mapName: mapB.name, visible: true, revision: 2 }));
+  expect(screen.getByText(/ปิดแมพ → รอตาถัดไป:/)).toBeTruthy();
+  expect(screen.getByText(/Alt \+ X/)).toBeTruthy();
+  expect(screen.getByText(/ตรวจจับ: Alt \+ O/)).toBeTruthy();
 });
 
 it('a completed map update is not undone by an older initial sync response', async () => {

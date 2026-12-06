@@ -5,12 +5,14 @@ import { loadOverlaySettings, OverlaySettings } from './lib/OverlaySettings';
 import { loadDetectionSettings, type DetectionSettings } from './lib/DetectionSettings';
 import { formatAccelerator } from './lib/Shortcut';
 import { EMPTY_OVERLAY, newestOverlay, type OverlaySnapshot } from './lib/OverlayState';
+import { useLanguage } from './lib/Language';
 
 interface OverlayProps {
   chromaKey?: boolean;
 }
 
 export default function Overlay({ chromaKey = false }: OverlayProps) {
+  const { t } = useLanguage();
   const [content, setContent] = useState(EMPTY_OVERLAY);
   const [settings, setSettings] = useState<OverlaySettings>(() => loadOverlaySettings());
   const [shortcuts, setShortcuts] = useState<DetectionSettings>(() => loadDetectionSettings());
@@ -43,9 +45,9 @@ export default function Overlay({ chromaKey = false }: OverlayProps) {
       style={chromaKey ? { backgroundColor: "#00ff00" } : undefined}
     >
       {content.imageUrl && <div className="absolute" style={{ left: `${position.x * 100}%`, top: `${position.y * 100}%`, transform: `translate(${-position.x * 100}%, ${-position.y * 100}%)`, width: settings.size }}>
-        <div className="flex justify-between gap-1 bg-black/75 px-1 py-0.5 text-[10px] text-white">
-          <span>Close: {formatAccelerator(shortcuts.closeShortcut)}</span>
-          <span>Detect: {formatAccelerator(shortcuts.scanShortcut)}</span>
+        <div className="flex flex-wrap justify-between gap-x-1 bg-black/75 px-1 py-0.5 text-[10px] leading-snug text-white">
+          <span>{t('Close map → wait for next match:')} {formatAccelerator(shortcuts.closeShortcut)}</span>
+          <span>{t('Detect:')} {formatAccelerator(shortcuts.scanShortcut)}</span>
         </div>
         <img src={content.imageUrl} alt={content.mapName ?? ''} className="h-auto w-full" style={{ opacity: chromaKey ? 1 : settings.opacity }} />
       </div>}

@@ -1,3 +1,4 @@
+import { useLanguage } from "../lib/Language";
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { invoke } from "@tauri-apps/api/core";
@@ -14,6 +15,7 @@ const linkInactive = "text-bone/55 hover:bg-bone/10 hover:text-bone";
 const linkActive = "bg-blood text-bone shadow-sm";
 
 export default function Sidebar() {
+  const { t, language } = useLanguage();
   const [isPortable, setIsPortable] = useState(false);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function Sidebar() {
   }, []);
 
   return (
-    <nav className="relative flex h-screen w-20 shrink-0 flex-col justify-between border-r border-black/40 bg-fog-dark py-4">
+    <nav className={`relative flex h-screen ${language === 'th' ? 'w-28' : 'w-20'} shrink-0 flex-col justify-between border-r border-black/40 bg-fog-dark py-4`}>
       <div className="flex flex-col gap-2 px-2">
         {tabs.map((tab) => (
           <NavLink
@@ -33,23 +35,23 @@ export default function Sidebar() {
               `${linkBase} ${isActive ? linkActive : linkInactive}`
             }
           >
-            {tab.label}
+            {t(tab.label)}
           </NavLink>
         ))}
       </div>
       <div className="px-2">
+        <button type="button" onClick={() => window.dispatchEvent(new Event('open-usage-guide'))} className={`${linkBase} ${linkInactive} mb-2`}>{t("How to use")}</button>
         <NavLink
           to="/settings"
           className={({ isActive }) =>
             `${linkBase} ${isActive ? linkActive : linkInactive}`
           }
         >
-          Settings
-        </NavLink>
+          {t("Settings") + " "}</NavLink>
         <p className="mt-2 text-center font-mono text-[10px] text-bone/50">
           v{packageJson.version}
-          <span className="block text-bone/50">Custom</span>
-          {isPortable && <span className="block text-bone/35">portable</span>}
+          <span className="block text-bone/50">{t("Custom")}</span>
+          {isPortable && <span className="block text-bone/35">{t("portable")}</span>}
         </p>
       </div>
     </nav>

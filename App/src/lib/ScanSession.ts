@@ -15,7 +15,7 @@ export class ScanSession {
 
   consider(ticket: number, match: { key: string; score: number } | null, automatic: boolean): boolean {
     if (!this.isCurrent(ticket)) return false;
-    if (!match) { this.pending = null; return false; }
+    if (!match) return false; // keep a pending confirmation: one unreadable crop should not restart the wait
     if (!automatic || match.score >= 1) { this.pending = null; return true; }
     this.pending = this.pending?.key === match.key
       ? { key: match.key, count: this.pending.count + 1 }

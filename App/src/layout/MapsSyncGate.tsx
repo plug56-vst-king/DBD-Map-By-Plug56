@@ -1,3 +1,4 @@
+import { useLanguage } from "../lib/Language";
 import { useEffect, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -17,6 +18,7 @@ const INITIAL_STATE: MapsSyncState = { phase: "checking", current: 0, total: 0, 
 // that's mid-swap. Fails open on error - a bad network shouldn't lock the
 // user out of the app, just leave them on whatever maps are already local.
 export default function MapsSyncGate({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
   const [state, setState] = useState<MapsSyncState>(INITIAL_STATE);
 
   useEffect(() => {
@@ -48,8 +50,7 @@ export default function MapsSyncGate({ children }: { children: ReactNode }) {
       {children}
       {state.phase === "error" && (
         <p role="status" className="fixed bottom-3 left-24 right-3 z-40 rounded border border-ink/10 bg-bone px-4 py-2 text-sm text-ink shadow-sm">
-          Hens update unavailable. Using saved maps; restart the app to retry. First use needs an internet connection.
-        </p>
+          {t("Hens update unavailable. Using saved maps; restart the app to retry. First use needs an internet connection.") + " "}</p>
       )}
       {blocking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-fog/95 backdrop-blur-sm">
@@ -58,12 +59,12 @@ export default function MapsSyncGate({ children }: { children: ReactNode }) {
 
             <div className="flex flex-col gap-1">
               <p className="font-display text-lg uppercase tracking-wide text-ink">
-                {state.phase === "checking" ? "Checking Hens for map updates" : "Downloading maps"}
+                {state.phase === "checking" ? t("Checking Hens for map updates") : t("Downloading maps")}
               </p>
               <p className="text-xs text-ink/60">
                 {state.phase === "checking"
-                  ? "This only takes a moment…"
-                  : "Downloading changed images from hens333.com."}
+                  ? t("This only takes a moment…")
+                  : t("Downloading changed images from hens333.com.")}
               </p>
             </div>
 
@@ -77,8 +78,7 @@ export default function MapsSyncGate({ children }: { children: ReactNode }) {
                 </div>
                 <div className="flex justify-between font-mono text-xs text-ink/50">
                   <span>
-                    {state.current} / {state.total} files
-                  </span>
+                    {state.current} / {state.total} {" " + t("files") + " "}</span>
                   <span>{percent}%</span>
                 </div>
               </div>
